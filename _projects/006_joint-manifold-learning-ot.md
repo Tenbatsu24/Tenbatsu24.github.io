@@ -1,47 +1,33 @@
 ---
-layout: project
-name: "Joint Manifold Learning and Optimal Transport for Dynamic Imaging"
-description: "Combining low-dimensional image manifold models with optimal transport priors to better reconstruct time-evolving images from scarce data."
-date: 2025-05-18
-
+title: Joint Manifold Learning and Optimal Transport for Dynamic Imaging
+date: 2025-05-17
 categories:
-  - project
   - publication
-
-featured: true
-
-tags:
-  - machine-learning
-  - medical-imaging
-  - optimal-transport
-  - dynamic-imaging
-
-rank: 6
-
-thumbnail: "joint-ot.jpg"
-
-citation: >
-  "Joint Manifold Learning and Optimal Transport for Dynamic Imaging." <br>
-  Dummer, S., <u>Vaish, P.</u>, Brune, C. <br>
-  Scale Space and Variational Methods in Computer Vision (SSVM), 2025.
+publication_order: 7
+authors: S. Dummer, P. Vaish, C. Brune
+venue: SSVM 2025
+thumbnail: joint-ot.jpg
+alt: A sequence of images is encoded as a trajectory on a manifold, then decoded.
+description: Combining low-dimensional image manifold models with optimal transport priors to better reconstruct
+  time-evolving images from scarce data.
 
 links:
-  - label: "Springer NatureLink"
-    url: "https://doi.org/10.1007/978-3-031-92366-1_31"
-  - label: "arXiv"
-    url: "https://arxiv.org/abs/2505.11913"
-  - label: "GitHub"
-    url: "https://github.com/SCdummer/joint-manifold-learning-and-ot"
+  - label: Paper
+    url: https://doi.org/10.1007/978-3-031-92366-1_31
+  - label: arXiv
+    url: https://arxiv.org/abs/2505.11913
+  - label: Code
+    url: https://github.com/SCdummer/joint-manifold-learning-and-ot
 ---
 
 ## Overview
 
-Dynamic imaging — tracking how biological structures change over time in medicine and cell biology — is hard when there are only a few time points and little data per time series. Prior work addresses this in one of two ways: either by assuming the images lie on a low-dimensional manifold (which uses information across time series but ignores temporal structure), or by using optimal transport (OT) priors on how images evolve (which respects temporal structure but only looks at one time series at a time).
+In dynamic imaging, researchers may have access to only a few image sequences, each with a small number of observations. This makes it difficult to reconstruct how biological structures change between observations.
 
 ## Method
 
-This work proposes a latent model of the underlying image manifold and explicitly enforces consistency between three things: this latent representation, the observed time-series data, and an OT prior on how the images evolve over time. In effect, it lets latent-space models and OT interpolation improve each other.
+We combined a low-dimensional model of the image manifold with an optimal transport prior. The manifold model learns structure shared across image sequences, while optimal transport describes how a particular sequence evolves.
 
 ## Results
 
-The paper discusses and demonstrates the benefits of combining these two views: OT interpolations become more informed by shared structure across time series, while latent manifold models gain a temporal prior — offering a practical middle ground for imaging settings where both data and time points are limited.
+The shared image structure guides interpolation between observations. In turn, the optimal transport prior constrains how the latent representation evolves over time.

@@ -1,36 +1,36 @@
 ---
 layout: base
 ---
-<main id="main" role="main">
-  <h3>Curriculum Vitae</h3>
+{% assign profile = site.data.profile %}
+{% assign phd = profile.doctorate %}
+<section class="mi-pad mi-cv">
+  <div class="mi-head">
+    <h1>{{ page.title | escape }}</h1>
+    <a class="mi-meta" href="mailto:{{ site.author.email | escape }}" data-email="{{ site.author.email | escape }}">{{ site.author.name | escape }}</a>
+    <button type="button" data-print hidden>Print or save PDF</button>
+  </div>
 
-  <p>Download my CV as a PDF:</p>
-  <p>
-    <a href="{{ site.baseurl }}/cv/cv.pdf" target="_blank" rel="noopener" class="cv-download-btn">
-      &#128190; Download CV (PDF)
-    </a>
-  </p>
+  <article class="mi-item">
+    <div class="mi-side">Doctoral research<small>{{ phd.period | escape }}</small></div>
+    <div>
+      <h2>{{ phd.degree | escape }}</h2>
+      <p>{{ profile.institution | escape }} · Expected {{ phd.completion | escape }}</p>
+      <p>I work with {% for supervisor in phd.supervisors %}{% unless forloop.first %} and {% endunless %}<a href="{{ supervisor.url | escape }}">{{ supervisor.name | escape }}</a>{% endfor %}
+        in the <a href="{{ profile.lab_url | escape }}">{{ profile.lab | escape }}</a> on efficient representation learning for medical imaging.</p>
+      <div class="mi-links">
+        <a href="{{ phd.project_url | escape }}">Doctoral project ↗︎</a>
+      </div>
+    </div>
+  </article>
 
-  <p><small>Place your CV PDF in the <code>cv/</code> directory. Update the link above if you use a different filename.</small></p>
-
-  <p><small><a href="{{ site.baseurl }}/">&larr; Back to home</a></small></p>
-</main>
-
-<script>
-  function copyEmail() {
-    const email = "{{ site.author.email }}";
-    navigator.clipboard.writeText(email).then(() => {
-      const span = document.querySelector('.email-copy');
-      const original = span.textContent;
-      span.textContent = "Copied!";
-      span.style.background = "#4CAF50";
-      span.style.color = "white";
-      span.style.padding = "2px 4px";
-      span.style.borderRadius = "3px";
-      setTimeout(() => {
-        span.textContent = original;
-        span.removeAttribute("style");
-      }, 1500);
-    });
-  }
-</script>
+  {% for section in profile.cv_sections %}
+    <article class="mi-item">
+      <h2 class="mi-side">{{ section.title | escape }}{% if section.institution %}<small>{{ section.institution | escape }}</small>{% endif %}</h2>
+      <div>
+        {% for entry in section.entries %}
+          <p>{{ entry | escape }}</p>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+</section>

@@ -1,0 +1,25 @@
+{% assign item = include.work %}
+{% assign links = item.links %}
+<article class="mi-item">
+  {% include figure.html work=item %}
+  <div>
+    {% case include.view %}
+      {% when 'selected' %}
+        <div class="mi-row">
+          <h3><a href="{{ item.url | relative_url }}">{{ item.short_title | default: item.title | escape }}</a></h3>
+          <span class="mi-meta">{{ item.selected_venue | default: item.venue | escape }}</span>
+        </div>
+        <p>{{ item.selected_summary | default: item.description | escape }}</p>
+        {% assign links = item.selected_links | default: item.links %}
+      {% when 'software' %}
+        <h2><a href="{{ item.url | relative_url }}">{{ item.software_title | default: item.title | escape }}</a></h2>
+        <p>{{ item.software_summary | default: item.description | escape }}</p>
+        {% assign links = item.software_links | default: item.links %}
+      {% when 'publication' %}
+        <h2><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h2>
+        <p class="mi-authors">{{ item.authors | escape | replace: 'P. Vaish', '<strong>P. Vaish</strong>' | replace: 'Mei Vaish', '<strong>Mei Vaish</strong>' }}</p>
+        <p class="mi-meta">{{ item.venue | escape }}</p>
+    {% endcase %}
+    {% include links.html links=links %}
+  </div>
+</article>

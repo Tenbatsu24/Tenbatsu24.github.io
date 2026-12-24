@@ -1,37 +1,31 @@
 ---
-layout: project
-name: "LiteSSL"
-description: "A unified, benchmarked codebase for training and comparing well-known self-supervised vision methods (DINO, iBOT, LeJEPA) under identical conditions."
+title: LiteSSL
 date: 2026-06-16
-
 categories:
   - project
-
-featured: true
-
-tags:
-  - machine-learning
-  - self-supervised-learning
-  - computer-vision
-  - open-source
-
-rank: 7
-
-thumbnail: "lite-ssl.png"
+thumbnail: lite-ssl.png
+alt: LiteSSL compares the features extracted from one photograph by DINO, iBOT and LeJEPA.
+description: A controlled comparison of DINO, iBOT and LeJEPA with shared architectures, datasets and
+  training budgets.
 
 links:
-  - label: "GitHub"
-    url: "https://github.com/Open-Knowledge-AI/lite_ssl"
-  - label: "HuggingFace Collection"
-    url: "https://huggingface.co/collections/OK-AI/imagenet-1k-self-supervised-vit-baselines"
-  - label: "HuggingFace Space (demo)"
-    url: "https://huggingface.co/spaces/OK-AI/ViT-Patch-PCA-Visualisation"
+  - label: Code
+    url: https://github.com/Open-Knowledge-AI/lite_ssl
+  - label: Checkpoints
+    url: https://huggingface.co/collections/OK-AI/imagenet-1k-self-supervised-vit-baselines
+  - label: Feature viewer
+    url: https://huggingface.co/spaces/OK-AI/ViT-Patch-PCA-Visualisation
+
+software: 3
+software_title: LiteSSL
+software_summary: We trained DINO, iBOT and LeJEPA with the same architectures, data and hardware. The
+  viewer shows how the choice of training objective changes what each model sees.
 ---
 
 ## Overview
 
-Papers introducing new self-supervised learning (SSL) methods are rarely trained under matched conditions, which makes it hard to tell whether reported gains come from the method itself or from differences in architecture, data, schedules, or compute. **LiteSSL** addresses this by providing a single, lightweight codebase for training well-known SSL methods — currently **DINO**, **iBOT**, and **LeJEPA** — with identical backbones, data, hardware, and training recipes, so that comparisons across methods and training durations are directly meaningful.
+A difference in performance between two self-supervised learning methods can reflect changes in the architecture, data or training budget. **LiteSSL** compares DINO, iBOT and LeJEPA under matched conditions.
 
-The repository trains Vision Transformers (ViT-S/16 and ViT-B/16, DINOv2-style, no register tokens) on ImageNet-1K at 100 and 300 epochs per method, and releases all resulting checkpoints publicly on HuggingFace, along with an interactive Space for visually comparing what each method's patch-token representations actually learn via PCA projections.
+We trained ViT-S/16 and ViT-B/16 models on ImageNet-1K for 100 and 300 epochs per method. The repository provides training configurations, and the checkpoints are available on Hugging Face.
 
-Built with benchmarking and reproducibility as first-class concerns, rather than treating it as an afterthought: every model shares the same training strategy and infrastructure, exact configs are versioned in the repo, and evaluation numbers are logged and reported directly alongside the checkpoints.
+The interactive viewer uses principal component analysis to show how the features learned by each model vary across the same image.

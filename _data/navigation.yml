@@ -1,0 +1,22 @@
+- id: home
+  title: Home
+  path: /
+- id: publications
+  title: Publications
+  short: Papers
+  path: /publications/
+- id: software
+  title: Software & Data
+  short: Code
+  path: /projects/
+- id: cv
+  title: Academic CV
+  short: CV
+  path: /cv/
+- id: applied
+  title: Applied Work
+  short: Work
+  path: /applied/
+- id: blog
+  title: Blog
+  path: /blog/

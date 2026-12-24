@@ -1,45 +1,58 @@
 ---
-layout: project
-name: "Consistent View Alignment Improves Foundation Models for 3D Medical Image Segmentation"
-description: "A self-supervised regularisation technique that explicitly aligns representations across views to build stronger 3D medical foundation models."
+title: Consistent View Alignment Improves Foundation Models for 3D Medical Image Segmentation
 date: 2025-09-17
-
 categories:
-  - project
   - publication
-
-featured: true
-
-tags:
-  - machine-learning
-  - medical-imaging
-  - self-supervised-learning
-  - segmentation
-
-rank: 5
-
-thumbnail: "cva.jpg"
-
-citation: >
-  "Consistent View Alignment Improves Foundation Models for 3D Medical Image Segmentation." <br>
-  <u>Vaish, P.</u>, Meister, F., Heimann, T., Brune, C., Wolterink, J. M. <br>
-  Preprint (in-review), 2025.
+publication_order: 5
+authors: P. Vaish, F. Meister, T. Heimann, C. Brune, J. M. Wolterink
+venue: Preprint · 2025
+thumbnail: cva.jpg
+alt: Two brain MRI views with coloured regions showing where crops overlap.
+description: Consistent View Alignment teaches 3D models to recognise the same anatomy in different views
+  of a scan.
 
 links:
-  - label: "arXiv"
-    url: "https://arxiv.org/abs/2509.13846"
-  - label: "GitHub"
-    url: "https://github.com/Tenbatsu24/LatentCampus"
+  - label: Paper
+    url: https://arxiv.org/abs/2509.13846
+  - label: Code & weights
+    url: https://github.com/Tenbatsu24/LatentCampus
+  - label: SSL3D results
+    url: https://ssl3d-challenge.dkfz.de/leaderboard
+
+selected: 2
+short_title: Consistent View Alignment
+selected_venue: Preprint · 2025
+selected_summary: We trained 3D models to recognise the same anatomy across overlapping crops of a scan.
+  Our team won the FOMO25 Open Track and placed first with Primus-M and second with ResEnc-L in SSL3D.
+selected_links:
+  - label: Paper
+    url: https://arxiv.org/abs/2509.13846
+  - label: Code & weights
+    url: https://github.com/Tenbatsu24/LatentCampus
+  - label: FOMO25
+    url: https://fomo25.github.io/results
+  - label: SSL3D
+    url: https://ssl3d-challenge.dkfz.de/leaderboard
+
+software: 2
+software_title: LatentCampus
+software_summary: Training code and weights for Consistent View Alignment, including our FOMO25 and SSL3D
+  challenge submissions.
+software_links:
+  - label: Code & weights
+    url: https://github.com/Tenbatsu24/LatentCampus
+  - label: Paper
+    url: https://arxiv.org/abs/2509.13846
 ---
 
 ## Overview
 
-Many self-supervised representation-learning methods assume that any two "views" of the same data point are automatically useful for learning — but this work shows that meaningful latent structure doesn't emerge on its own from uncorrelated views; it has to be explicitly encouraged, especially in heterogeneous 3D medical volumes where mismatched views can hurt more than they help.
+Two crops from the same medical volume can show entirely different anatomy. Treating them as a matching pair can teach a model to associate unrelated structures.
 
 ## Method
 
-The paper introduces **Consistent View Alignment (CVA)**, a regularisation technique that constructs views using explicit region correspondences and aligns them at the patch/token level. This avoids the false positives that arise when contrastive learning is forced to match unrelated regions, while still enforcing local feature consistency.
+**Consistent View Alignment (CVA)** uses the coordinates of overlapping crops to identify corresponding regions. We train the model to produce consistent features for patches that show the same anatomy.
 
 ## Results
 
-CVA improves downstream performance for 3D medical image segmentation and highlights the importance of structured view alignment in representation learning. The method placed **1st (Primus vision transformer track)** and **2nd (ResEnc convolutional track)** in the MICCAI 2025 SSL3D challenge.
+CVA improved downstream 3D medical image segmentation. Our team, LatentCampus, placed first with Primus-M and second with ResEnc-L in the MICCAI 2025 SSL3D challenge. We also won the [FOMO25 Open Track](https://fomo25.github.io/results).

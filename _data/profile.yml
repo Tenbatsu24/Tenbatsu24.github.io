@@ -1,60 +1,44 @@
-# Homepage profile data — all content sections live here.
-# Edit this file to update the homepage; do not edit _layouts/default.html.
+role: PhD researcher
+institution: University of Twente
+lab: Mathematics of Imaging & AI group
+lab_url: https://www.utwente.nl/en/eemcs/mia/
 
-# ── Affiliation ──────────────────────────────────────────────────────────────
-affiliation:
-  role: "Ph.D. / Researcher"
-  lab: "Mathematics of Imaging and AI (MIA)"
-  lab_link: "https://www.utwente.nl/en/eemcs/mia/"
+doctorate:
+  degree: PhD in Applied Mathematics
+  period: 2024 – present
+  completion: February 2028
+  project_url: https://www.utwente.nl/en/eemcs/mia/research/projects/projectpage-vaish/
   supervisors:
-    - name: "Prof. Dr. Christoph Brune"
-      link: "https://scholar.google.com/citations?user=QkD3WhsAAAAJ"
-    - name: "Dr. Jelmer M. Wolterink"
-      link: "https://scholar.google.nl/citations?user=xzlXuWoAAAAJ"
+    - name: Christoph Brune
+      url: https://scholar.google.com/citations?user=QkD3WhsAAAAJ
+    - name: Jelmer M. Wolterink
+      url: https://scholar.google.nl/citations?user=xzlXuWoAAAAJ
 
-# ── Research Interests ──────────────────────────────────────────────────────
-research_interests:
-  - "Computer Vision"
-  - "Representation Learning"
-  - "Medical Image Analysis"
-  - "Computational Constraints in Deep Learning"
-
-# ── Education ───────────────────────────────────────────────────────────────
-education:
-  - degree: "Ph.D. in Applied Mathematics"
-    institution: "University of Twente"
-    start: "2024"
-    end: "present"
-  - degree: "M.Sc. Applied Mathematics"
-    institution: "University of Twente"
-    start: "2022"
-    end: "2024"
-  - degree: "B.Sc. Double Degree in Applied Mathematics and Computer Science"
-    institution: "University of Twente"
-    start: "2019"
-    end: "2022"
-
-# ── Experience ──────────────────────────────────────────────────────────────
-experience:
-  - org: "Siemens Healthineers"
-    location: "Erlangen, Germany"
-    start: "2026"
-    end: "present"
-    role: "Research Scientist Visit"
-  - org: "Enigmach"
-    location: "Netherlands"
-    start: "2024"
-    role: "Machine Learning Consultancy for Businesses"
-  - org: "ESports Team Twente"
-    location: "Enschede, Netherlands"
-    start: "2022"
-    end: "2023"
-    role: "Data Analyst"
-  - org: "University of Twente"
-    location: "Enschede, Netherlands"
-    start: "2020"
-    end: "2024"
-    role: "Teaching Assistant"
-
-# ── Footer ──────────────────────────────────────────────────────────────────
-footer: "Hosted on GitHub Pages — Adapted from [Takeru Miyato](https://takerum.github.io/)'s template."
+cv_sections:
+  - title: Collaborations
+    entries:
+      - I collaborate with Siemens Healthineers through the Healthy AI ICAI Lab and with Leiden University Medical Center through an ICAI Mobility Grant.
+  - title: Grants
+    entries:
+      - ICAI Mobility Grant · Leiden University Medical Center
+      - Snellius Small Compute Grant
+  - title: Honours
+    entries:
+      - University of Twente Scholarship · MSc in Applied Mathematics
+      - KNVI/KIVI Young Talent Incentive Award in Computer Science · KHMW, 2020
+  - title: Peer review
+    entries:
+      - 2027 cycle · CVPR and ICML
+      - 2026 · BMVC and MICCAI
+      - 2025 · MIDL and MICCAI
+  - title: Teaching
+    institution: University of Twente
+    entries:
+      - "Deep Learning: From Theory to Practice"
+      - Medical Image Analysis
+      - Foundation Models
+  - title: Education
+    institution: University of Twente
+    entries:
+      - 2024 · MSc in Applied Mathematics
+      - 2022 · Double BSc in Applied Mathematics and Technical Computer Science, with distinction. Mathematics Honours Programme.

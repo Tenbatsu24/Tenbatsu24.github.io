@@ -1,217 +1,54 @@
 ---
 layout: base
 ---
-
-<main id="main" role="main">
-
-    {%- assign p = site.data.profile -%}
-
-    <!-- Affiliation -->
-    <h3>Affiliation</h3>
-    <p>
-      {{ p.affiliation.role }} @
-      {% if p.affiliation.lab_link %}
-        <a href="{{ p.affiliation.lab_link }}">{{ p.affiliation.lab }}</a>
-      {% else %}
-        {{ p.affiliation.lab }}
-      {% endif %}
-      <br>
-      Supervisors:
-      {% for sup in p.affiliation.supervisors %}
-        {% if sup.link %}
-          <a href="{{ sup.link }}">{{ sup.name }}</a>
-        {% else %}
-          {{ sup.name }}
-        {% endif %}
-        {% if forloop.last != true %}, {% endif %}
-      {% endfor %}
-    </p>
-
-    <!-- Research Interests -->
-    <h3>Research Interests</h3>
-    <ul>
-      {% for interest in p.research_interests %}
-        <li>{{ interest }}</li>
-      {% endfor %}
-    </ul>
-
-    <!-- Latest News -->
-    <h3>Latest News</h3>
-    <ul class="news-list">
-      {% assign recent_posts = site.posts | slice: 0, 3 %}
-      {% if recent_posts.size > 0 %}
-        {% for post in recent_posts %}
-        <li>
-          <small>{{ post.date | date: "%b %Y" }}</small> — <a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
-        </li>
-        {% endfor %}
-      {% else %}
-        <li><small>No recent updates.</small></li>
-      {% endif %}
-    </ul>
-
-    <!-- Publications -->
-    <h3>Publications</h3>
-
-    <p>
-      <small>
-        <a href="{{ site.baseurl }}/projects/">View all publications list &rarr;</a>
-      </small>
-    </p>
-
-    <p>
-      <small>
-          <a
-            href="https://scholar.google.com/citations?user={{ site.author.scholar }}"
-            target="_blank"
-            rel="noopener"
-          >View all publications on Google Scholar &rarr;</a>
-      </small>
-    </p>
-
-    {% assign featured_publications = site.projects
-      | where_exp: "project", "project.categories contains 'publication'"
-      | where: "featured", true
-      | limit: 5
-      | sort: "rank"
-      | reverse
-    %}
-
-    {% if featured_publications.size > 0 %}
-      <ol>
-        {% for publication in featured_publications %}
-          <li class="publication-item">
-
-            {% if publication.thumbnail %}
-              <div class="publication-thumbnail">
-                <span class="helper"></span>
-                <img
-                  src="{{ site.baseurl }}/assets/images/project/{{ publication.thumbnail }}"
-                  alt="Thumbnail for {{ publication.name }}"
-                  loading="lazy"
-                >
-              </div>
-            {% endif %}
-
-            <div class="publication-content">
-
-              {% if publication.citation %}
-                {{ publication.citation }}
-              {% else %}
-                {{ publication.name }}
-              {% endif %}
-
-              {% if publication.links %}
-                <div class="publication-links">
-                  {% for link in publication.links %}
-                    <a href="{{ link.url }}" target="_blank" rel="noopener">
-                      [{{ link.label }}]
-                    </a>
-                  {% endfor %}
-                </div>
-              {% endif %}
-
-            </div>
-          </li>
-        {% endfor %}
-      </ol>
-    {% endif %}
-
-    <!-- Projects -->
-    <h3>Projects</h3>
-
-    {% assign featured_projects = site.projects
-      | where_exp: "project", "project.categories.size == 1 and project.categories contains 'project'"
-      | where: "featured", true
-      | sort: "rank"
-      | reverse
-    %}
-
-    {% if featured_projects.size > 0 %}
-      <div class="projects-grid">
-        {% for project in featured_projects %}
-          <div class="project-card">
-            {% if project.thumbnail %}
-              <div class="project-thumbnail">
-                <img
-                  src="{{ site.baseurl }}/assets/images/project/{{ project.thumbnail }}"
-                  alt="{{ project.name }}"
-                  loading="lazy"
-                >
-              </div>
-            {% endif %}
-
-            <div class="project-content">
-              <h3>
-                <a href="{{ site.baseurl }}{{ project.url }}">
-                  {{ project.name }}
-                </a>
-              </h3>
-
-              <p>{{ project.description | strip_html | truncatewords: 20 }}</p>
-
-              {% if project.tags %}
-                <div class="project-tags">
-                  {% for tag in project.tags %}
-                    <span class="tag">{{ tag }}</span>
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        {% endfor %}
+{% assign profile = site.data.profile %}
+<div class="mi-hero">
+  <div class="mi-pad mi-hero-inner">
+    <div class="mi-bio">
+      <h1>{{ site.author.name | escape }}</h1>
+      <p class="mi-affil">{{ profile.role | escape }} · <a href="{{ profile.lab_url }}">{{ profile.institution | escape }}</a></p>
+      <p class="mi-about">{{ site.description | escape }}</p>
+      <div class="mi-social" role="group" aria-label="Contact and profiles">
+        <a href="mailto:{{ site.author.email }}" aria-label="Email {{ site.author.email }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/>
+          </svg>
+          <span>Email</span>
+        </a>
+        <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}&amp;hl=en" aria-label="Google Scholar">
+          <img alt="" src="{{ '/assets/images/icons/google_scholar.png' | relative_url }}"><span>Scholar</span>
+        </a>
+        <a href="https://github.com/{{ site.author.github }}" aria-label="GitHub">
+          <img alt="" class="mi-git" src="{{ '/assets/images/icons/github.png' | relative_url }}"><span>GitHub</span>
+        </a>
+        <a href="https://orcid.org/{{ site.author.orcid }}" aria-label="ORCID">
+          <img alt="" class="mi-orcid" src="{{ '/assets/images/icons/orcid_id.png' | relative_url }}"><span>ORCID</span>
+        </a>
+        <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/" aria-label="LinkedIn">
+          <img alt="" src="{{ '/assets/images/icons/linkedin.png' | relative_url }}"><span>LinkedIn</span>
+        </a>
       </div>
+    </div>
+    <figure class="mi-fourier">
+      <img class="mi-wave fallback" src="{{ '/assets/images/mei.png' | relative_url }}" alt="Mei in Fourier curves" width="1248" height="624">
+      <canvas class="mi-wave" width="1248" height="624" role="img" aria-label="Fourier reconstruction of the letters Mei. More harmonics reveal finer lettering." hidden></canvas>
+      <figcaption hidden>
+        <label for="harmonics">Fourier harmonics</label>
+        <input id="harmonics" type="range" min="1" max="52" step="1" value="34">
+        <output for="harmonics">34</output>
+      </figcaption>
+    </figure>
+  </div>
+</div>
 
-      <p>
-        <small>
-          <a href="{{ site.baseurl }}/projects/">View all projects &rarr;</a>
-        </small>
-      </p>
-    {% else %}
-      <p>
-        <small>No featured projects yet.</small>
-      </p>
-    {% endif %}
-
-    <!-- Experience -->
-    <h3>Experience</h3>
-    <ul>
-      {% for exp in p.experience %}
-      <li>
-        <b>{{ exp.org }}</b>{% if exp.location != "" %} — {{ exp.location }}{% endif %} {{ exp.start }}{% if exp.end %}–{{ exp.end }}{% endif %} — {{ exp.role }}
-      </li>
-      {% endfor %}
-    </ul>
-
-    <!-- Education -->
-    <h3>Education</h3>
-    <ul>
-      {% for edu in p.education %}
-      <li>
-        <b>{{ edu.degree }}</b> – {{ edu.institution }}
-        {% if edu.start %}{{ edu.start }}{% if edu.end %} – {{ edu.end }}{% endif %}{% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-
-    <p><small>{{ p.footer | markdownify | strip }}</small></p>
-  </main>
-
-<script>
-  function copyEmail() {
-    const email = "{{ site.author.email }}";
-    navigator.clipboard.writeText(email).then(() => {
-      const span = document.querySelector('.email-copy');
-      const original = span.textContent;
-      span.textContent = "Copied!";
-      span.style.background = "#4CAF50";
-      span.style.color = "white";
-      span.style.padding = "2px 4px";
-      span.style.borderRadius = "3px";
-      setTimeout(() => {
-        span.textContent = original;
-        span.removeAttribute("style");
-      }, 1500);
-    });
-  }
-</script>
+<section class="mi-pad">
+  <div class="mi-head">
+    <h2>Selected publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">View all →</a>
+  </div>
+  {% assign selected = site.projects | where_exp: "item", "item.selected != nil" | sort: 'selected' %}
+  {% for work in selected %}
+    {% include entry.html work=work view="selected" %}
+  {% endfor %}
+</section>
+{{ content }}

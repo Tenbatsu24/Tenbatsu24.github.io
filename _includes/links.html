@@ -1,0 +1,7 @@
+{% if include.links.size > 0 %}
+  <div class="mi-links">
+    {% for link in include.links %}
+      <a href="{{ link.url | escape }}">{{ link.label | escape }}</a>
+    {% endfor %}
+  </div>
+{% endif %}
