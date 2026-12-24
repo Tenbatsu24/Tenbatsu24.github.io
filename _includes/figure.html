@@ -1,0 +1,7 @@
+{% if include.work.thumbnail %}
+  <button type="button" class="mi-picture" data-fig="{{ include.work.thumbnail | split: '.' | first | escape }}"
+          aria-expanded="false" aria-label="Enlarge figure for {{ include.work.short_title | default: include.work.title | escape }}" disabled>
+    <img src="{{ '/assets/images/project/' | append: include.work.thumbnail | relative_url }}"
+         alt="{{ include.work.alt | default: include.work.title | escape }}" loading="lazy">
+  </button>
+{% endif %}

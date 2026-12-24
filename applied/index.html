@@ -1,0 +1,30 @@
+---
+layout: base
+title: Applied Work
+nav: applied
+description: Computer vision for sail measurement and open-source tools for building machine learning applications.
+---
+<section class="mi-applied mi-pad">
+  <div class="mi-head"><h1>{{ page.title }}</h1></div>
+  {% assign sail = site.projects | where: 'short_title', 'SailScan' | first %}
+  <article class="mi-item">
+    {% include figure.html work=sail %}
+    <div>
+      <h2><a href="{{ sail.url | relative_url }}">{{ sail.short_title }}</a></h2>
+      <span class="mi-meta">North Sails · Alive Industries</span>
+      <p>I worked with North Sails and Alive Industries on a mobile app that measures the shape of a sail from a single photograph.</p>
+      <p>Sailors can compare scans of the same sail to see how changes to the rig affect its shape.</p>
+      {% include links.html links=sail.links %}
+    </div>
+  </article>
+  <article class="mi-item mi-community">
+    <h2><a href="https://github.com/Open-Knowledge-AI/">Open-Knowledge-AI</a></h2>
+    <p>Through this community project, I share tools and examples for people building applications with machine learning.</p>
+    <p>One example is <a href="https://github.com/Open-Knowledge-AI/CookieCutterServeML">CookieCutterServeML</a>, a template for serving models with FastAPI and Docker. We used it to develop SailScan.</p>
+    <div class="mi-links">
+      <a href="https://github.com/Open-Knowledge-AI/">GitHub organisation</a>
+      <a href="https://github.com/Open-Knowledge-AI/CookieCutterServeML">Serving template</a>
+      <a href="https://github.com/Open-Knowledge-AI/lite_ssl">LiteSSL</a>
+    </div>
+  </article>
+</section>

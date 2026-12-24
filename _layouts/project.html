@@ -1,28 +1,20 @@
 ---
 layout: base
 ---
-<main id="main" role="main">
-  <article class="project">
-    <h2>{{ page.name | default: page.title }}</h2>
-    {% if page.tags %}
-      <p class="project-tags">
-        {% for tag in page.tags %}
-          <span class="tag">{{ tag }}</span>
-        {% endfor %}
-      </p>
-    {% endif %}
-    <div class="project-content">
-      {{ content }}
-    </div>
-    {% if page.links %}
-      <h3>Links</h3>
-      <ul>
-        {% for link in page.links %}
-        <li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a></li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  </article>
-
-  <p><small><a href="{{ site.baseurl }}/projects/">&larr; Back to all projects</a></small></p>
-</main>
+<article class="mi-pad reading">
+  {% if page.categories contains 'publication' %}
+    <a href="{{ '/publications/' | relative_url }}">← Publications</a>
+  {% elsif page.short_title == 'SailScan' %}
+    <a href="{{ '/applied/' | relative_url }}">← Applied Work</a>
+  {% else %}
+    <a href="{{ '/projects/' | relative_url }}">← Software &amp; Data</a>
+  {% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.authors %}<p>{{ page.authors | escape }}</p>{% endif %}
+  {% if page.venue %}<p class="mi-meta">{{ page.venue | escape }}</p>{% endif %}
+  {% include links.html links=page.links %}
+  {% if page.thumbnail %}
+    <img class="detail-figure" src="{{ '/assets/images/project/' | append: page.thumbnail | relative_url }}" alt="{{ page.alt | escape }}">
+  {% endif %}
+  {{ content }}
+</article>

@@ -1,121 +1,31 @@
-(function () {
-  var root = document.documentElement;
-  var toggle = document.getElementById('theme-toggle');
-  var menu = document.getElementById('theme-menu');
-  var STORAGE_KEY = 'theme';
-
-  var THEMES = [
-    'midnight',
-    'graphite',
-    'dusk',
-    'paper',
-    'parchment',
-    'sage'
-  ];
-
-  var LABELS = {
-    midnight: 'Midnight',
-    graphite: 'Graphite',
-    dusk: 'Dusk',
-    paper: 'Paper',
-    parchment: 'Parchment',
-    sage: 'Sage'
-  };
-
-  function getPreferredTheme() {
-    var stored = localStorage.getItem(STORAGE_KEY);
-
-    if (stored && THEMES.indexOf(stored) !== -1) {
-      return stored;
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('.mi-switch');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.skin === 'dark' ? 'light' : 'dark';
+    root.dataset.skin = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // The switch still works for this page when browser storage is disabled.
     }
-
-    // Midnight is intentionally the default.
-    return 'midnight';
-  }
-
-  function setTheme(theme) {
-    if (THEMES.indexOf(theme) === -1) {
-      theme = 'midnight';
-    }
-
-    root.setAttribute('data-theme', theme);
-
-    toggle.setAttribute(
-      'aria-label',
-      'Choose theme: ' + LABELS[theme]
-    );
-
-    toggle.setAttribute(
-      'title',
-      'Theme: ' + LABELS[theme]
-    );
-
-    document
-      .querySelectorAll('.theme-option')
-      .forEach(function (option) {
-        var isActive =
-          option.getAttribute('data-theme-choice') === theme;
-
-        option.classList.toggle('is-active', isActive);
-        option.setAttribute('aria-current', isActive ? 'true' : 'false');
-      });
-
-    localStorage.setItem(STORAGE_KEY, theme);
-  }
-
-  function openMenu() {
-    menu.classList.add('is-open');
-    toggle.setAttribute('aria-expanded', 'true');
-  }
-
-  function closeMenu() {
-    menu.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-  }
-
-  function toggleMenu() {
-    if (menu.classList.contains('is-open')) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  }
-
-  /* Initial theme */
-  setTheme(getPreferredTheme());
-
-  /* Open/close picker */
-  toggle.addEventListener('click', function (event) {
-    event.stopPropagation();
-    toggleMenu();
+    document.dispatchEvent(new Event('themechange'));
   });
 
-  /* Select theme */
-  document.querySelectorAll('.theme-option').forEach(function (option) {
-    option.addEventListener('click', function () {
-      var theme = option.getAttribute('data-theme-choice');
-
-      setTheme(theme);
-      closeMenu();
+  for (const picture of document.querySelectorAll('.mi-picture')) {
+    const label = picture.getAttribute('aria-label');
+    picture.disabled = false;
+    picture.addEventListener('click', () => {
+      const open = picture.closest('article').classList.toggle('mi-expanded');
+      picture.setAttribute('aria-expanded', String(open));
+      picture.setAttribute('aria-label', open ? label.replace('Enlarge', 'Reduce') : label);
     });
-  });
+  }
 
-  /* Close when clicking outside */
-  document.addEventListener('click', function (event) {
-    if (
-      menu.classList.contains('is-open') &&
-      !menu.contains(event.target) &&
-      event.target !== toggle
-    ) {
-      closeMenu();
-    }
-  });
-
-  /* Close with Escape */
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      closeMenu();
-      toggle.focus();
-    }
-  });
+  const print = document.querySelector('[data-print]');
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+  }
 })();

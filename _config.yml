@@ -1,36 +1,22 @@
-# Jekyll configuration — GitHub Pages compatible
-# Site settings
-title: "Personal Portfolio"
-email: "p.vaish@utwente.nl"
+title: P. (Mei) Vaish
 description: >-
-  PhD researcher working with efficiency in machine learning and computer vision, applied in the medical domain.
+  I work on efficient representation learning for computer vision. I’m interested
+  in how models adapt to new tasks in medical imaging and how they connect
+  images with language.
+url: "https://portfolio.enigmach.nl"
 baseurl: ""
-url: "tenbatsu24.github.io" # Set to "https://yourusername.github.io" when deploying
-
-# Author profile
 author:
-  name: P. Vaish (Mei)
-  email: "p.vaish@utwente.nl"
-  image: "assets/images/profile.png"
-  github: "tenbatsu24"
-  scholar: "aofbvEQAAAAJ"  # comment out to hide
-  linkedin: "puru-vaish-5b77931a7/"  # comment out to hide
-  orcid: "0000-0002-5180-5293"  # comment out to hide
-  website: "https://enigmach.nl"  # comment out to hide
+  name: P. (Mei) Vaish
+  email: p.vaish@utwente.nl
+  scholar: "aofbvEQAAAAJ"
+  github: Tenbatsu24
+  linkedin: puru-vaish-5b77931a7
+  orcid: "0000-0002-5180-5293"
 
-# Collections
 collections:
   projects:
     output: true
     permalink: /projects/:path/
-
-# Markdown
-markdown: kramdown
-kramdown:
-  syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    css_class: highlight
-    style: monokai
 
 defaults:
   - scope:
@@ -38,18 +24,14 @@ defaults:
       type: posts
     values:
       layout: post
-      categories:
-        - post
+      nav: blog
   - scope:
       path: ""
       type: projects
     values:
       layout: project
-      featured: false
-      categories:
-        - project
 
-# Exclude from processing
 exclude:
   - README.md
   - assets/images/svgs
+  - assets/images/profile.png

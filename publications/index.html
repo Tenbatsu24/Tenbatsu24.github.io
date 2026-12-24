@@ -1,0 +1,16 @@
+---
+title: Publications
+layout: base
+nav: publications
+description: Publications and preprints on medical imaging, efficient computer vision and representation learning.
+---
+<section class="mi-pad mi-worklist">
+  <div class="mi-head">
+    <h1>{{ page.title }}</h1>
+    <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}&amp;hl=en">Google Scholar ↗︎</a>
+  </div>
+  {% assign publications = site.projects | where_exp: "item", "item.categories contains 'publication'" | sort: 'publication_order' %}
+  {% for work in publications %}
+    {% include entry.html work=work view="publication" %}
+  {% endfor %}
+</section>
